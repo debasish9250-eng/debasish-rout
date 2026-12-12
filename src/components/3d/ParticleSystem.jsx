@@ -56,10 +56,13 @@ export default function ParticleSystem({
   pointerRef,
   scrollRef,
   count = 200,
+  pulseRef,
 }) {
   const pointsRef = useRef(null);
   const materialRef = useRef(null);
   const smoothedPointer = useRef(new THREE.Vector2(0, 0));
+  const burstFactor = useRef(0);
+  const lastSeenPulse = useRef(0);
 
   const { geometry, basePositions, phases } = useMemo(() => {
     const rand = createDeterministicRandom(4207);
@@ -107,8 +110,8 @@ export default function ParticleSystem({
         value: typeof window !== 'undefined' ? Math.min(window.devicePixelRatio, 1.75) : 1,
       },
       uScrollProgress: { value: 0 },
-      uColorInk: { value: new THREE.Color('#191919') },
-      uColorAccent: { value: new THREE.Color('#C65D42') },
+      uColorInk: { value: new THREE.Color('#3B82F6') },
+      uColorAccent: { value: new THREE.Color('#C8F135') },
     }),
     []
   );
@@ -146,7 +149,12 @@ export default function ParticleSystem({
     const posAttr = geometry.getAttribute('position');
     const arr = posAttr.array;
     const pointerActive = Boolean(pointer?.active);
-    const expansion = 1 + heroProgress * 0.22;
+    if (pulseRef && pulseRef.current !== lastSeenPulse.current) {
+      lastSeenPulse.current = pulseRef.current;
+      burstFactor.current = 1.0;
+    }
+    burstFactor.current = THREE.MathUtils.damp(burstFactor.current, 0, 3.2, delta);
+    const expansion = 1 + heroProgress * 0.22 + burstFactor.current * 0.42;
 
     for (let i = 0; i < count; i++) {
       const idx = i * 3;

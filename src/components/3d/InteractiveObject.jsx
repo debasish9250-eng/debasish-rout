@@ -10,6 +10,7 @@ export default function InteractiveObject({
   scrollRef,
   subdivisions = 56,
   isHoveredRef,
+  pulseRef,
 }) {
   const groupRef = useRef(null);
   const meshRef = useRef(null);
@@ -18,6 +19,9 @@ export default function InteractiveObject({
 
   const smoothedMouse = useRef(new THREE.Vector2(0, 0));
   const hoverValue = useRef(0);
+  const pulseImpulse = useRef(0);
+  const spinVelocity = useRef(0);
+  const lastSeenPulse = useRef(0);
 
   const geometry = useMemo(
     () => new THREE.IcosahedronGeometry(1.06, subdivisions),
@@ -36,10 +40,10 @@ export default function InteractiveObject({
       uHover: { value: 0 },
       uDistortion: { value: ANIMATION_CONFIG.shader.heroDistortionIdle },
       uScrollProgress: { value: 0 },
-      uColorBase: { value: new THREE.Color('#EAE5DB') },
-      uColorShadow: { value: new THREE.Color('#302D29') },
-      uColorAccent: { value: new THREE.Color('#C65D42') },
-      uColorHighlight: { value: new THREE.Color('#F7F5F0') },
+      uColorBase: { value: new THREE.Color('#191D26') },
+      uColorShadow: { value: new THREE.Color('#07080A') },
+      uColorAccent: { value: new THREE.Color('#C8F135') },
+      uColorHighlight: { value: new THREE.Color('#3B82F6') },
     }),
     []
   );
@@ -82,10 +86,20 @@ export default function InteractiveObject({
 
     const heroProgress = scroll?.heroProgress ?? 0;
 
+    // Trigger playful elastic kick when user clicks the sculpture
+    if (pulseRef && pulseRef.current !== lastSeenPulse.current) {
+      lastSeenPulse.current = pulseRef.current;
+      pulseImpulse.current = 1.0;
+      spinVelocity.current = 4.2;
+    }
+    pulseImpulse.current = THREE.MathUtils.damp(pulseImpulse.current, 0, 3.6, delta);
+    spinVelocity.current = THREE.MathUtils.damp(spinVelocity.current, 0, 2.8, delta);
+
     if (materialRef.current) {
       materialRef.current.uniforms.uTime.value = elapsed;
       materialRef.current.uniforms.uMouse.value.copy(smoothedMouse.current);
-      materialRef.current.uniforms.uHover.value = hoverValue.current;
+      materialRef.current.uniforms.uHover.value =
+        hoverValue.current + pulseImpulse.current * 0.9;
       materialRef.current.uniforms.uScrollProgress.value = THREE.MathUtils.damp(
         materialRef.current.uniforms.uScrollProgress.value,
         heroProgress,
@@ -95,16 +109,24 @@ export default function InteractiveObject({
       materialRef.current.uniforms.uDistortion.value =
         ANIMATION_CONFIG.shader.heroDistortionIdle +
         hoverValue.current * 0.075 +
+        pulseImpulse.current * 0.16 +
         heroProgress * 0.08;
     }
 
     if (groupRef.current) {
-      // Gentle idle floating & scroll-linked elevation
+      // Gentle idle floating & scroll-linked elevation + click hop
       groupRef.current.position.y =
-        Math.sin(elapsed * 0.75) * 0.055 - heroProgress * 0.28;
+        Math.sin(elapsed * 0.75) * 0.055 -
+        heroProgress * 0.28 +
+        Math.sin(pulseImpulse.current * Math.PI) * 0.14;
+      groupRef.current.rotation.y +=
+        spinVelocity.current * delta;
       groupRef.current.rotation.y = THREE.MathUtils.damp(
         groupRef.current.rotation.y,
-        smoothedMouse.current.x * 0.42 + elapsed * 0.14 + heroProgress * 0.8,
+        smoothedMouse.current.x * 0.42 +
+          elapsed * 0.14 +
+          heroProgress * 0.8 +
+          spinVelocity.current * 0.35,
         3.5,
         delta
       );
@@ -114,11 +136,15 @@ export default function InteractiveObject({
         3.5,
         delta
       );
-      const scaleTarget = 1 - heroProgress * 0.12 + hoverValue.current * 0.03;
+      const scaleTarget =
+        1 -
+        heroProgress * 0.12 +
+        hoverValue.current * 0.03 +
+        Math.sin(pulseImpulse.current * Math.PI) * 0.11;
       const nextScale = THREE.MathUtils.damp(
         groupRef.current.scale.x,
         scaleTarget,
-        4.0,
+        5.0,
         delta
       );
       groupRef.current.scale.setScalar(nextScale);
@@ -142,12 +168,12 @@ export default function InteractiveObject({
         />
       </mesh>
 
-      {/* Architectural brass/charcoal orbital datum ring */}
+      {/* Architectural cobalt blue orbital datum ring */}
       <mesh ref={ringRef} geometry={ringGeometry}>
         <meshBasicMaterial
-          color="#191919"
+          color="#3B82F6"
           transparent
-          opacity={0.28}
+          opacity={0.42}
         />
       </mesh>
     </group>

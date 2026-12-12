@@ -1,12 +1,13 @@
 :root {
-  /* Palette — Editorial Warm Alabaster & Charcoal */
-  --color-bg: #F4F2ED;
-  --color-surface: #ECE9E2;
-  --color-surface-hover: #E5E1D8;
-  --color-text-primary: #191919;
-  --color-text-secondary: #77756F;
-  --color-border: #DAD8D1;
-  --color-accent: #C65D42;
+  /* Palette — Black, Electric Lime & Cobalt Blue */
+  --color-bg: #0A0B0D;
+  --color-surface: #121418;
+  --color-surface-hover: #191C22;
+  --color-text-primary: #F2F4F0;
+  --color-text-secondary: #8E95A2;
+  --color-border: #232730;
+  --color-accent: #C8F135;
+  --color-accent-blue: #3B82F6;
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;

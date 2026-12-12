@@ -7,6 +7,7 @@ export default function HeroWebGLStage({
   scrollRef,
   quality,
   isHoveredRef,
+  pulseRef,
 }) {
   return (
     <View className="absolute inset-0 pointer-events-none">
@@ -15,11 +16,13 @@ export default function HeroWebGLStage({
         scrollRef={scrollRef}
         subdivisions={quality.subdivisions}
         isHoveredRef={isHoveredRef}
+        pulseRef={pulseRef}
       />
       <ParticleSystem
         pointerRef={pointerRef}
         scrollRef={scrollRef}
         count={quality.particleCount}
+        pulseRef={pulseRef}
       />
     </View>
   );

@@ -16,10 +16,10 @@ export const noiseFragmentShader = /* glsl */ `
     float stepTime = floor(uTime * 8.0) * 0.013;
     float grain = hash(gl_FragCoord.xy + stepTime * 17.0);
 
-    // Warm dark charcoal grain speckle
+    // Subtle cool mist grain for obsidian canvas
     float alpha = (grain - 0.5) * uOpacity * (1.0 + uScrollProgress * 0.15);
-    vec3 ink = vec3(0.098, 0.098, 0.098);
+    vec3 mist = vec3(0.86, 0.91, 0.96);
 
-    gl_FragColor = vec4(ink, max(alpha, 0.0));
+    gl_FragColor = vec4(mist, max(alpha, 0.0));
   }
 `;

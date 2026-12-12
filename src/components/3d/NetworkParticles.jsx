@@ -46,9 +46,12 @@ export default function NetworkParticles({
   pointerRef,
   scrollRef,
   nodeCount = 46,
+  pulseRef,
 }) {
   const groupRef = useRef(null);
   const smoothedPointer = useRef(new THREE.Vector2(0, 0));
+  const pulseValue = useRef(0);
+  const lastSeenPulse = useRef(0);
 
   const {
     pointGeo,
@@ -137,8 +140,8 @@ export default function NetworkParticles({
         value:
           typeof window !== 'undefined' ? Math.min(window.devicePixelRatio, 1.75) : 1,
       },
-      uColorInk: { value: new THREE.Color('#191919') },
-      uColorAccent: { value: new THREE.Color('#C65D42') },
+      uColorInk: { value: new THREE.Color('#3B82F6') },
+      uColorAccent: { value: new THREE.Color('#C8F135') },
     }),
     []
   );
@@ -169,15 +172,24 @@ export default function NetworkParticles({
       delta
     );
 
+    if (pulseRef && pulseRef.current !== lastSeenPulse.current) {
+      lastSeenPulse.current = pulseRef.current;
+      pulseValue.current = 1.0;
+    }
+    pulseValue.current = THREE.MathUtils.damp(pulseValue.current, 0, 3.4, delta);
+
     const posAttr = pointGeo.getAttribute('position');
     const posArr = posAttr.array;
+    const pulseSpread = 1 + pulseValue.current * 0.28;
 
     for (let i = 0; i < nodeCount; i++) {
       const idx = i * 3;
       const ph = phases[i];
-      posArr[idx] = basePositions[idx] + Math.sin(t * 0.45 + ph) * 0.07;
-      posArr[idx + 1] = basePositions[idx + 1] + Math.cos(t * 0.38 + ph) * 0.07;
-      posArr[idx + 2] = basePositions[idx + 2] + Math.sin(t * 0.3 + ph) * 0.06;
+      posArr[idx] = (basePositions[idx] + Math.sin(t * 0.45 + ph) * 0.07) * pulseSpread;
+      posArr[idx + 1] =
+        (basePositions[idx + 1] + Math.cos(t * 0.38 + ph) * 0.07) * pulseSpread;
+      posArr[idx + 2] =
+        (basePositions[idx + 2] + Math.sin(t * 0.3 + ph) * 0.06) * pulseSpread;
     }
     posAttr.needsUpdate = true;
 
@@ -206,7 +218,7 @@ export default function NetworkParticles({
   return (
     <group ref={groupRef}>
       <lineSegments geometry={lineGeo}>
-        <lineBasicMaterial color="#191919" transparent opacity={0.22} />
+        <lineBasicMaterial color="#3B82F6" transparent opacity={0.3} />
       </lineSegments>
       <points geometry={pointGeo}>
         <shaderMaterial

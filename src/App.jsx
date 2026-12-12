@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import TickerStrip from './components/TickerStrip';
 import SelectedWork from './components/SelectedWork';
 import Skills from './components/Skills';
 import Research from './components/Research';
@@ -58,10 +59,10 @@ export function App() {
   }, []);
 
   return (
-    <div ref={rootRef} className="relative min-h-screen bg-[#F4F2ED] text-[#191919]">
+    <div ref={rootRef} className="relative min-h-screen bg-[#0A0B0D] text-[#F2F4F0]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-[#191919] focus:text-[#F4F2ED] focus:px-4 focus:py-2 focus:text-[13px]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-[#C8F135] focus:text-[#0A0B0D] focus:px-4 focus:py-2 focus:text-[13px] focus:font-medium"
       >
         Skip to main content
       </a>
@@ -99,6 +100,7 @@ export function App() {
           scrollRef={scrollRef}
           quality={quality}
         />
+        <TickerStrip />
         <SelectedWork
           lenisRef={lenisRef}
           webglEnabled={webglEnabled}

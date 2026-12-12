@@ -119,7 +119,7 @@ export default function Preloader({
         bottomRightRef.current.textContent = `READY — ${PROFILE.copyrightYear}.`;
       }
       if (progressBarRef.current) {
-        progressBarRef.current.style.backgroundColor = '#C65D42';
+        progressBarRef.current.style.backgroundColor = '#C8F135';
       }
 
       exitTl = gsap.timeline({
@@ -301,10 +301,10 @@ export default function Preloader({
       role="status"
       aria-live="polite"
       aria-label="Loading Debasish Rout portfolio"
-      className="fixed inset-0 z-[70] bg-[#F4F2ED] text-[#191919] flex flex-col justify-between px-6 sm:px-10 md:px-16 py-7 sm:py-10 select-none"
+      className="fixed inset-0 z-[70] bg-[#0A0B0D] text-[#F2F4F0] flex flex-col justify-between px-6 sm:px-10 md:px-16 py-7 sm:py-10 select-none"
     >
       {/* Top Bar */}
-      <div className="flex items-baseline justify-between gap-4 border-b border-[#DAD8D1] pb-5">
+      <div className="flex items-baseline justify-between gap-4 border-b border-[#232730] pb-5">
         <span
           ref={topLeftRef}
           className="text-[13px] sm:text-[14px] font-medium tracking-[0.06em] uppercase"
@@ -314,7 +314,7 @@ export default function Preloader({
 
         <span
           ref={topRightRef}
-          className="text-[11px] uppercase tracking-[0.14em] text-[#77756F] tabular-nums"
+          className="text-[11px] uppercase tracking-[0.14em] text-[#8E95A2] tabular-nums"
         >
           PORTFOLIO — {PROFILE.copyrightYear}
         </span>
@@ -328,11 +328,11 @@ export default function Preloader({
         <div className="flex items-baseline gap-1.5 sm:gap-2">
           <span
             ref={counterNumRef}
-            className="text-[clamp(4rem,13vw,9.25rem)] leading-[0.88] tracking-[-0.055em] font-normal tabular-nums text-[#191919]"
+            className="text-[clamp(4rem,13vw,9.25rem)] leading-[0.88] tracking-[-0.055em] font-normal tabular-nums text-[#F2F4F0]"
           >
             000
           </span>
-          <span className="font-serif-editorial italic text-[clamp(1.75rem,4vw,3.25rem)] text-[#C65D42] leading-none">
+          <span className="font-serif-editorial italic text-[clamp(1.75rem,4vw,3.25rem)] text-[#C8F135] leading-none">
             %
           </span>
         </div>
@@ -340,11 +340,11 @@ export default function Preloader({
         {/* Synchronized Horizontal Hairline Progress */}
         <div
           aria-hidden="true"
-          className="mt-7 sm:mt-9 w-full max-w-md h-px bg-[#DAD8D1] overflow-hidden relative"
+          className="mt-7 sm:mt-9 w-full max-w-md h-px bg-[#232730] overflow-hidden relative"
         >
           <div
             ref={progressBarRef}
-            className="w-full h-full bg-[#191919] origin-left will-change-transform transition-colors duration-300"
+            className="w-full h-full bg-[#3B82F6] origin-left will-change-transform transition-colors duration-300"
             style={{ transform: 'scaleX(0)' }}
           />
         </div>
@@ -353,10 +353,10 @@ export default function Preloader({
         <div className="mt-6 sm:mt-7 overflow-hidden">
           <p
             ref={phraseRef}
-            className="text-[clamp(1.2rem,2.4vw,1.7rem)] leading-[1.2] tracking-[-0.02em] text-[#191919]"
+            className="text-[clamp(1.2rem,2.4vw,1.7rem)] leading-[1.2] tracking-[-0.02em] text-[#F2F4F0]"
           >
             Crafting{' '}
-            <span className="font-serif-editorial italic text-[#C65D42] pr-0.5">
+            <span className="font-serif-editorial italic text-[#3B82F6] pr-0.5">
               intelligent
             </span>{' '}
             experiences.
@@ -365,7 +365,7 @@ export default function Preloader({
       </div>
 
       {/* Bottom Metadata Strip */}
-      <div className="flex items-center justify-between gap-4 border-t border-[#DAD8D1] pt-5 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#77756F]">
+      <div className="flex items-center justify-between gap-4 border-t border-[#232730] pt-5 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#8E95A2]">
         <span ref={bottomLeftRef}>LOADING EXPERIENCE.</span>
         <span ref={bottomRightRef} className="tabular-nums">
           INITIALIZING PORTFOLIO.

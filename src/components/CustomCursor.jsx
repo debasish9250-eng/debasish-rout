@@ -3,7 +3,7 @@ import gsap from 'gsap';
 
 /**
  * Minimal architectural cursor for fine-pointer desktop devices.
- * Displays contextual states (default dot, pointer ring, project inspect disc)
+ * Displays contextual states (lime dot, cobalt blue ring, lime project inspect disc)
  * without ever intercepting pointer clicks or accessibility.
  */
 export default function CustomCursor({ disabled = false }) {
@@ -43,8 +43,8 @@ export default function CustomCursor({ disabled = false }) {
         gsap.to(cursor, {
           width: 56,
           height: 56,
-          backgroundColor: '#191919',
-          borderColor: '#191919',
+          backgroundColor: '#C8F135',
+          borderColor: '#C8F135',
           duration: 0.28,
           ease: 'power3.out',
         });
@@ -54,7 +54,7 @@ export default function CustomCursor({ disabled = false }) {
           width: 28,
           height: 28,
           backgroundColor: 'transparent',
-          borderColor: '#C65D42',
+          borderColor: '#3B82F6',
           duration: 0.24,
           ease: 'power3.out',
         });
@@ -63,8 +63,8 @@ export default function CustomCursor({ disabled = false }) {
         gsap.to(cursor, {
           width: 8,
           height: 8,
-          backgroundColor: '#191919',
-          borderColor: '#191919',
+          backgroundColor: '#C8F135',
+          borderColor: '#C8F135',
           duration: 0.24,
           ease: 'power3.out',
         });
@@ -96,11 +96,21 @@ export default function CustomCursor({ disabled = false }) {
       gsap.to(cursor, { opacity: 0, duration: 0.2 });
     };
 
+    const onDown = () => {
+      gsap.fromTo(
+        cursor,
+        { scale: 0.78 },
+        { scale: 1, duration: 0.42, ease: 'elastic.out(1, 0.45)', overwrite: 'auto' }
+      );
+    };
+
     window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('pointerdown', onDown, { passive: true });
     document.addEventListener('pointerleave', onLeave);
 
     return () => {
       window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerdown', onDown);
       document.removeEventListener('pointerleave', onLeave);
     };
   }, [disabled]);
@@ -111,11 +121,11 @@ export default function CustomCursor({ disabled = false }) {
     <div
       ref={cursorRef}
       aria-hidden="true"
-      className="fixed top-0 left-0 z-[60] pointer-events-none w-2 h-2 rounded-full border border-[#191919] bg-[#191919] flex items-center justify-center will-change-transform"
+      className="fixed top-0 left-0 z-[60] pointer-events-none w-2 h-2 rounded-full border border-[#C8F135] bg-[#C8F135] flex items-center justify-center will-change-transform"
     >
       <span
         ref={labelRef}
-        className="opacity-0 text-[9px] font-medium uppercase tracking-[0.14em] text-[#F4F2ED] select-none"
+        className="opacity-0 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#0A0B0D] select-none"
       >
         View
       </span>
