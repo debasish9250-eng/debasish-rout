@@ -1,0 +1,22 @@
+:root {
+  /* Palette — Editorial Warm Alabaster & Charcoal */
+  --color-bg: #F4F2ED;
+  --color-surface: #ECE9E2;
+  --color-surface-hover: #E5E1D8;
+  --color-text-primary: #191919;
+  --color-text-secondary: #77756F;
+  --color-border: #DAD8D1;
+  --color-accent: #C65D42;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+
+  /* Spacing & Layout */
+  --container-max: 1440px;
+  --gutter-x: clamp(1.25rem, 4vw, 4rem);
+  --section-space: clamp(5rem, 10vw, 9.5rem);
+
+  /* Motion Easing */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}

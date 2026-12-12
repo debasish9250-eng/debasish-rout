@@ -1,0 +1,21 @@
+import { useEffect, useState } from 'react';
+
+/**
+ * Reactive hook tracking user's prefers-reduced-motion setting.
+ */
+export function useReducedMotion() {
+  const [reduced, setReduced] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = (event) => setReduced(event.matches);
+
+    mediaQuery.addEventListener('change', onChange);
+    return () => mediaQuery.removeEventListener('change', onChange);
+  }, []);
+
+  return reduced;
+}
